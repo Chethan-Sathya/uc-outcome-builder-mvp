@@ -21,8 +21,28 @@ test_single (test_engine.EngineTests.test_single) ... ok
 test_stain (test_engine.EngineTests.test_stain) ... ok
 test_trace (test_engine.EngineTests.test_trace) ... ok
 test_unknown_taps (test_engine.EngineTests.test_unknown_taps) ... ok
+test_bad_model (test_multi_engine.Multi.test_bad_model) ... ok
+test_city (test_multi_engine.Multi.test_city) ... ok
+test_each_family (test_multi_engine.Multi.test_each_family) ... ok
+test_electric (test_multi_engine.Multi.test_electric) ... ok
+test_empty (test_multi_engine.Multi.test_empty) ... ok
+test_fallback (test_multi_engine.Multi.test_fallback) ... ok
+test_hazard (test_multi_engine.Multi.test_hazard) ... ok
+test_invalid (test_multi_engine.Multi.test_invalid) ... ok
+test_model (test_multi_engine.Multi.test_model) ... ok
+test_model_unknown (test_multi_engine.Multi.test_model_unknown) ... ok
+test_multi (test_multi_engine.Multi.test_multi) ... ok
+test_negation (test_multi_engine.Multi.test_negation) ... ok
+test_no_confirm (test_multi_engine.Multi.test_no_confirm) ... ok
+test_no_need (test_multi_engine.Multi.test_no_need) ... ok
+test_no_unrequested (test_multi_engine.Multi.test_no_unrequested) ... ok
+test_private (test_multi_engine.Multi.test_private) ... ok
+test_prohibited (test_multi_engine.Multi.test_prohibited) ... ok
+test_scope (test_multi_engine.Multi.test_scope) ... ok
+test_trace (test_multi_engine.Multi.test_trace) ... ok
+test_unknown (test_multi_engine.Multi.test_unknown) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 0.002s
+Ran 43 tests in 0.006s
 
 OK
