@@ -1,0 +1,28 @@
+test_bundle_fans (test_engine.EngineTests.test_bundle_fans) ... ok
+test_bundle_no_assumption (test_engine.EngineTests.test_bundle_no_assumption) ... ok
+test_city (test_engine.EngineTests.test_city) ... ok
+test_confirm (test_engine.EngineTests.test_confirm) ... ok
+test_duplicate (test_engine.EngineTests.test_duplicate) ... ok
+test_empty (test_engine.EngineTests.test_empty) ... ok
+test_invalid_mock (test_engine.EngineTests.test_invalid_mock) ... ok
+test_known_refs (test_engine.EngineTests.test_known_refs) ... ok
+test_mirror (test_engine.EngineTests.test_mirror) ... ok
+test_missing_city (test_engine.EngineTests.test_missing_city) ... ok
+test_mock_model (test_engine.EngineTests.test_mock_model) ... ok
+test_no_key (test_engine.EngineTests.test_no_key) ... ok
+test_no_need (test_engine.EngineTests.test_no_need) ... ok
+test_no_oversize_bundle (test_engine.EngineTests.test_no_oversize_bundle) ... ok
+test_no_quantity (test_engine.EngineTests.test_no_quantity) ... ok
+test_no_unrequested_bundle (test_engine.EngineTests.test_no_unrequested_bundle) ... ok
+test_only_mirror (test_engine.EngineTests.test_only_mirror) ... ok
+test_privacy (test_engine.EngineTests.test_privacy) ... ok
+test_safety (test_engine.EngineTests.test_safety) ... ok
+test_single (test_engine.EngineTests.test_single) ... ok
+test_stain (test_engine.EngineTests.test_stain) ... ok
+test_trace (test_engine.EngineTests.test_trace) ... ok
+test_unknown_taps (test_engine.EngineTests.test_unknown_taps) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.002s
+
+OK
