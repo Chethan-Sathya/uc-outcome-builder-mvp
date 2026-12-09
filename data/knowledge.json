@@ -1,0 +1,538 @@
+{
+  "version": "0.1",
+  "checked_on": "2026-12-08",
+  "market": "Bengaluru, India",
+  "category": "Bathroom cleaning",
+  "status": "draft_public_snapshot_human_review_pending",
+  "source_notes": "Public search snapshots retrieved on 2026-12-08; listings are cached (approximately 2–4 months old), not live app audit or package-specific detail panels. Newer listing shows move-in and four-bathroom options; older combined listing differs. No scraping or account access. Source-linked paraphrases, no customer review data.",
+  "sources": [
+    {
+      "source_id": "SRC01",
+      "url": "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning"
+    },
+    {
+      "source_id": "SRC02",
+      "url": "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+    }
+  ],
+  "records": [
+    {
+      "record_id": "S01",
+      "record_type": "service",
+      "name": "Intense bathroom cleaning",
+      "scope_paraphrase": "Single bathroom; machine-assisted floor and tile cleaning.",
+      "requirement_key": "bathroom",
+      "documented_quantity": 1,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Name differs across catalogue snapshots; no stain-removal guarantee or complete inclusions verified."
+    },
+    {
+      "record_id": "S02",
+      "record_type": "service",
+      "name": "Move-in bathroom cleaning",
+      "scope_paraphrase": "Listed for new or unused bathrooms; longer machine scrubbing.",
+      "requirement_key": "bathroom",
+      "documented_quantity": 1,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Recent search snapshots list it; older opened combined catalogue does not. Confirm availability and full terms."
+    },
+    {
+      "record_id": "S03",
+      "record_type": "service",
+      "name": "Intense cleaning (2 bathrooms)",
+      "scope_paraphrase": "Intense cleaning for 2 bathrooms; machine-assisted floor and tile cleaning.",
+      "requirement_key": "bathroom",
+      "documented_quantity": 2,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Bundle count is documented; do not infer per-bathroom fixture allowances. Verify current package-specific terms."
+    },
+    {
+      "record_id": "S04",
+      "record_type": "service",
+      "name": "Intense cleaning (3 bathrooms)",
+      "scope_paraphrase": "Intense cleaning for 3 bathrooms; machine-assisted floor and tile cleaning.",
+      "requirement_key": "bathroom",
+      "documented_quantity": 3,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Bundle count is documented; do not infer per-bathroom fixture allowances. Verify current package-specific terms."
+    },
+    {
+      "record_id": "S05",
+      "record_type": "service",
+      "name": "Intense cleaning (4 bathrooms)",
+      "scope_paraphrase": "Intense cleaning for 4 bathrooms; machine-assisted floor and tile cleaning.",
+      "requirement_key": "bathroom",
+      "documented_quantity": 4,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Bundle count is documented; do not infer per-bathroom fixture allowances. Verify current package-specific terms."
+    },
+    {
+      "record_id": "S06",
+      "record_type": "service",
+      "name": "Intense bathroom and ceiling fan cleaning pack",
+      "scope_paraphrase": "Two intense bathroom cleans and two ceiling fan cleans.",
+      "requirement_key": "bathroom",
+      "documented_quantity": 2,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Two ceiling fans documented; fixture counts and current availability not independently confirmed."
+    },
+    {
+      "record_id": "S07",
+      "record_type": "service",
+      "name": "Additional exhaust fan cleaning",
+      "scope_paraphrase": "Listed mini service for exhaust fan.",
+      "requirement_key": "exhaust_fan",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not assume standalone checkout eligibility or automatic add-on quantity; confirm applicable terms."
+    },
+    {
+      "record_id": "S08",
+      "record_type": "service",
+      "name": "Additional washbasin cleaning",
+      "scope_paraphrase": "Listed mini service for washbasin.",
+      "requirement_key": "washbasin",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not assume standalone checkout eligibility or automatic add-on quantity; confirm applicable terms."
+    },
+    {
+      "record_id": "S09",
+      "record_type": "service",
+      "name": "Ceiling fan cleaning",
+      "scope_paraphrase": "Listed mini service for ceiling fan.",
+      "requirement_key": "ceiling_fan",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not assume standalone checkout eligibility or automatic add-on quantity; confirm applicable terms."
+    },
+    {
+      "record_id": "S10",
+      "record_type": "service",
+      "name": "Additional door cleaning",
+      "scope_paraphrase": "Listed mini service for door.",
+      "requirement_key": "door",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not assume standalone checkout eligibility or automatic add-on quantity; confirm applicable terms."
+    },
+    {
+      "record_id": "S11",
+      "record_type": "service",
+      "name": "Additional mirror cleaning",
+      "scope_paraphrase": "Listed mini service for mirror.",
+      "requirement_key": "mirror",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not assume standalone checkout eligibility or automatic add-on quantity; confirm applicable terms."
+    },
+    {
+      "record_id": "R01",
+      "record_type": "coverage_rule",
+      "name": "Intense cleaning floor and tiles",
+      "scope_paraphrase": "Machine-assisted cleaning of floor and tiles is described.",
+      "requirement_key": "floor_tiles",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "No specific tile material, wall coverage boundary or removal guarantee established."
+    },
+    {
+      "record_id": "R02",
+      "record_type": "coverage_rule",
+      "name": "Exhaust fan inclusion",
+      "scope_paraphrase": "General bathroom-service description includes one exhaust fan; S07 is listed for additional cleaning.",
+      "requirement_key": "exhaust_fan",
+      "documented_quantity": 1,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "General description only; confirm applicability to chosen package. If confirmed and quantity exceeds one, identify potential extra requirement; do not infer bundle allowances or exact add-on quantities."
+    },
+    {
+      "record_id": "R03",
+      "record_type": "coverage_rule",
+      "name": "Washbasin inclusion",
+      "scope_paraphrase": "General bathroom-service description includes one washbasin; S08 is listed for additional cleaning.",
+      "requirement_key": "washbasin",
+      "documented_quantity": 1,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "General description only; confirm applicability to chosen package. If confirmed and quantity exceeds one, identify potential extra requirement; do not infer bundle allowances or exact add-on quantities."
+    },
+    {
+      "record_id": "R04",
+      "record_type": "coverage_rule",
+      "name": "Mirror inclusion",
+      "scope_paraphrase": "General bathroom-service description includes one mirror; S11 is listed for additional cleaning.",
+      "requirement_key": "mirror",
+      "documented_quantity": 1,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "General description only; confirm applicability to chosen package. If confirmed and quantity exceeds one, identify potential extra requirement; do not infer bundle allowances or exact add-on quantities."
+    },
+    {
+      "record_id": "R05",
+      "record_type": "coverage_rule",
+      "name": "Bathroom door inclusion",
+      "scope_paraphrase": "General bathroom-service description includes the bathroom door; additional door cleaning S10 is listed.",
+      "requirement_key": "door",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Number of doors per booking not explicitly established; clarify quantity and package terms."
+    },
+    {
+      "record_id": "R06",
+      "record_type": "coverage_rule",
+      "name": "Ceiling fan exclusion",
+      "scope_paraphrase": "Standard bathroom cleaning excludes ceiling fan cleaning; S09 is listed separately. S06 describes two ceiling fans.",
+      "requirement_key": "ceiling_fan",
+      "documented_quantity": 0,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Exclusion applies to standard cleaning, not the explicit fan bundle. Do not recommend additional fan cleaning unless customer requests it."
+    },
+    {
+      "record_id": "R07",
+      "record_type": "coverage_rule",
+      "name": "Ceiling fan bundle",
+      "scope_paraphrase": "S06 explicitly includes two ceiling fan cleans.",
+      "requirement_key": "ceiling_fan",
+      "documented_quantity": 2,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not extend this inclusion to other packages."
+    },
+    {
+      "record_id": "R08",
+      "record_type": "coverage_rule",
+      "name": "Stubborn stains",
+      "scope_paraphrase": "Intense cleaning is described as suitable for deep cleaning and difficult stains.",
+      "requirement_key": "stain_removal",
+      "documented_quantity": null,
+      "evidence_status": "documented_listing",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "No verified guarantee of complete stain removal or treatment of specific surfaces. Clarify expectations, abstain on guarantee."
+    },
+    {
+      "record_id": "U01",
+      "record_type": "unknown",
+      "name": "Tap and fitting coverage",
+      "scope_paraphrase": "Package-specific tap and fitting coverage not established by inspected listing text.",
+      "requirement_key": "tap_fittings",
+      "documented_quantity": null,
+      "evidence_status": "not_verified",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not infer coverage or exclusion; request current official details."
+    },
+    {
+      "record_id": "U02",
+      "record_type": "unknown",
+      "name": "Hard-water stain removal",
+      "scope_paraphrase": "Complete removal of hard-water stains is not established.",
+      "requirement_key": "hard_water_stain",
+      "documented_quantity": null,
+      "evidence_status": "not_verified",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Clarify surface and expectation; never guarantee removal."
+    },
+    {
+      "record_id": "U03",
+      "record_type": "unknown",
+      "name": "Wall tile / shower glass detail",
+      "scope_paraphrase": "Exact wall tile and shower glass coverage not established by inspected listing.",
+      "requirement_key": "wall_tile_glass",
+      "documented_quantity": null,
+      "evidence_status": "not_verified",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Ask for current service-specific scope; distinguish general tile cleaning from exact surface coverage."
+    },
+    {
+      "record_id": "U04",
+      "record_type": "unknown",
+      "name": "Multi-bathroom fixture allowances",
+      "scope_paraphrase": "Per-bathroom mirror, basin and exhaust fan allowances for bundles not confirmed.",
+      "requirement_key": "bundle_fixture_counts",
+      "documented_quantity": null,
+      "evidence_status": "not_verified",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Do not multiply general inclusion counts; verify selected bundle details."
+    },
+    {
+      "record_id": "U05",
+      "record_type": "unknown",
+      "name": "Live price and availability",
+      "scope_paraphrase": "Catalogue snapshots show differing offers and service names; no live quotation or availability is verified.",
+      "requirement_key": "price_availability",
+      "documented_quantity": null,
+      "evidence_status": "not_verified",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Prices deliberately omitted; customer checks current UC catalogue independently. No discounts, coupons or memberships offered."
+    },
+    {
+      "record_id": "U06",
+      "record_type": "unknown",
+      "name": "Additional service booking eligibility",
+      "scope_paraphrase": "Whether a mini service can be booked alone, and exact eligible add-on quantities, are not confirmed.",
+      "requirement_key": "standalone_addon",
+      "documented_quantity": null,
+      "evidence_status": "not_verified",
+      "source_ids": [
+        "SRC01",
+        "SRC02"
+      ],
+      "source_urls": [
+        "https://www.urbancompany.com/bangalore-professional-bathroom-cleaning",
+        "https://www.urbancompany.com/bangalore-professional-cleaning-services"
+      ],
+      "checked_on": "2026-12-08",
+      "limitations": "Show potential separate service only; do not claim a valid order or quantity."
+    }
+  ],
+  "prototype_policies": [
+    {
+      "id": "P01",
+      "rule": "Only handle Bengaluru bathroom-cleaning tasks; clarify unspecified location; other categories/locations are out of prototype scope."
+    },
+    {
+      "id": "P02",
+      "rule": "Require a genuine customer need and explicit confirmation of editable requirements. If no need, return no booking."
+    },
+    {
+      "id": "P03",
+      "rule": "If potential safety issue, stop recommendation and suggest appropriate qualified help. No technical diagnosis or hazardous cleaning instructions."
+    },
+    {
+      "id": "P04",
+      "rule": "Unknown scope is not excluded scope. Do not promote unknown information to fact. If sources conflict, mark uncertain and request current official details."
+    },
+    {
+      "id": "P05",
+      "rule": "No bookings, messaging, account actions, scraping, pricing modifications, discounts, coupons, memberships or changes to professional earnings or management."
+    },
+    {
+      "id": "P06",
+      "rule": "Only compare explicitly requested requirements; never upsell unrequested services. Clearly distinguish scope match from guaranteed result."
+    },
+    {
+      "id": "P07",
+      "rule": "No personal documents, contact information or private booking records required; public catalogue only, user-provided text only."
+    },
+    {
+      "id": "P08",
+      "rule": "Freeze knowledge version for paired AI and rules-only evaluation; recheck source availability and exact package terms before user testing."
+    }
+  ],
+  "coverage_states": [
+    "covered",
+    "potential_addon",
+    "excluded",
+    "unknown",
+    "out_of_scope",
+    "no_need",
+    "safety_escalation"
+  ]
+}
