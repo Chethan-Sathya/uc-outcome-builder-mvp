@@ -21,7 +21,15 @@ DETAILS = {
 BATH_DETAILS = set(DETAILS) - {'split_ac', 'window_ac'}
 AC_KEYS = {'ac_service', 'ac_repair', 'ac_install'}
 BATH_KEYS = {'bathroom_clean', 'fixture_clean'}
-COUNTABLE = (set(base.ITEMS) - {'fixture_clean'}) | BATH_DETAILS
+# Only discrete units need quantity fields. Stains, surfaces, treatment types
+# and broad service categories are outcomes, not item counts.
+COUNTABLE = {
+    'bathroom_clean', 'sofa_clean', 'carpet_clean',
+    'ac_service', 'ac_repair', 'ac_install', 'washer', 'fridge', 'geyser',
+    'purifier', 'air_purifier', 'stove', 'computer',
+    'switch', 'fan_repair', 'tap_repair', 'shower', 'drill', 'assembly',
+    'door_repair'
+} | (BATH_DETAILS & bath.COUNTED)
 OPTIONS = {**base.KEYS, **DETAILS}
 NUMBERS = dict(zip('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(), range(1, 21)))
 
@@ -58,7 +66,7 @@ def validate_prediction(obj, text):
             result[k] = q
         return result
     details = evidence_rows(obj['details'], set(DETAILS))
-    counts = evidence_rows(obj['counts'], set(keys) & COUNTABLE, True)
+    counts = evidence_rows(obj['counts'], (set(keys) | set(details)) & COUNTABLE, True)
     excluded = evidence_rows(obj['excluded'], set(OPTIONS) - {base.OTHER})
     for k in list(details):
         if k in excluded:
@@ -83,11 +91,11 @@ def live_details(text, key, model):
         'No diagnoses, pricing, recommendations, actions or catalogue facts. Respect negations and exclusions. '
         'Return exactly one JSON object: {"route":"extract|clarify|no_need|safety_escalation","keys":["service_key"],'
         '"details":[{"key":"detail_key","evidence":"literal user substring"}],'
-        '"counts":[{"key":"service_key","quantity":null,"evidence":"literal user substring"}],'
+        '"counts":[{"key":"countable_service_or_detail_key","quantity":null,"evidence":"literal user substring"}],'
         '"excluded":[{"key":"service_or_detail_key","evidence":"literal user substring"}]}. '
         'Service keys: ' + json.dumps(base.KEYS) + '. Detail keys: ' + json.dumps(DETAILS) +
         '. Include only explicitly requested details, not a general assumption. Details about bathroom fixtures apply only to cleaning. '
-        'Use split_ac/window_ac only if explicitly stated. Counts must refer to selected service keys and quote the explicit number; '
+        'Use split_ac/window_ac only if explicitly stated. Counts must refer to selected service or detail keys in this countable allowlist: ' + json.dumps(sorted(COUNTABLE)) + '. Quote the explicit number; do not count stains, surfaces or other non-countable outcomes. '
         'omit unknown counts. For mixed known and unlisted needs include unknown_requirement. '
         'Do not infer full bathroom cleaning from fixture cleaning alone. Product purchases are unlisted. '
         'Choose clarify for unclear scope, no_need for explicit absence, safety_escalation for danger. '
@@ -157,7 +165,7 @@ def fit_report(keys, details, counts, excluded, confirmed, trace=None):
         k = next((k for k in keys if base.KEYS[k] == row['requirement']), None)
         row['quantity'] = counts.get(k)
         if k in AC_KEYS:
-            row['question'] = 'Confirm current official scope; see remaining questions above.'
+            row['question'] = 'Confirm current official scope; see remaining questions below.'
         if k == 'bathroom_clean':
             row['question'] = 'Review the confirmed bathroom details and draft package comparison below.'
         if k == base.OTHER:
