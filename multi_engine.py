@@ -1,5 +1,6 @@
 """All-category advisory routing. No booking, messaging, account or catalogue scraping tools."""
 import json,re,urllib.request
+import urllib.error
 from pathlib import Path
 CAT=json.loads((Path(__file__).parent/'data/catalogue.json').read_text())
 ITEMS={r['key']:r for r in CAT['records']}
@@ -53,7 +54,20 @@ def start(text,city,need,mode='rules',key='',model='openai/gpt-oss-20b',extracto
    if route=='clarify' and OTHER not in keys:keys=keys+[OTHER]
    if not keys:keys=[OTHER]
    return {'route':'confirm','keys':keys,'trace':trace+[ev('customer_confirmation','required')]}
-  except Exception:trace.extend([ev('ai_route_and_extract','failed','model'),ev('fallback','rules_only')])
+  except Exception as exc:
+   if isinstance(exc, urllib.error.HTTPError):
+    error_type = f"HTTP_{exc.code}"
+   elif isinstance(exc, TimeoutError):
+    error_type = "TIMEOUT"
+   elif isinstance(exc, urllib.error.URLError):
+    error_type = "TIMEOUT" if isinstance(exc.reason, TimeoutError) else "NETWORK_ERROR"
+   else:
+    error_type = type(exc).__name__
+   trace.extend([
+    ev('ai_route_and_extract', 'failed', 'model'),
+    ev('ai_error_category', error_type, 'model'),
+    ev('fallback', 'rules_only')
+   ])
  return {'route':'confirm','keys':rule_extract(text),'trace':trace+[ev('rules_extract'),ev('customer_confirmation','required')]}
 def report(keys,confirmed,trace=None):
  trace=list(trace or [])
