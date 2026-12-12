@@ -19,10 +19,17 @@ def gate(text,city,need):
  if city!='Bengaluru':return 'location_unverified'
  if need!='Yes' or not text.strip():return 'clarify'
  return 'proceed'
+# BUG-001: narrowly scoped language variants; keep catalogue evidence unchanged.
+RULE_VARIANTS={
+ 'bathroom_clean': r'bathrooms? (?:deep[ -])?cleaned',
+ 'ac_service': r'(?:ac|air conditioner) serviced',
+}
 def rule_extract(text):
  out=[]
  for key,r in ITEMS.items():
-  for m in re.finditer(r'\b(?:'+r['pattern']+r')\b',text,re.I):
+  pattern=r['pattern']
+  if key in RULE_VARIANTS:pattern += '|'+RULE_VARIANTS[key]
+  for m in re.finditer(r'\b(?:'+pattern+r')\b',text,re.I):
    before=text[max(0,m.start()-35):m.start()]
    if re.search(r"\b(?:no|not|without|skip|exclude|don.t need|do not need)\s*(?:\w+\s+){0,2}$",before,re.I):continue
    out.append(key);break
