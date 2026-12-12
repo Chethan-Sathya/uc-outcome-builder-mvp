@@ -3,6 +3,8 @@ import csv
 import hashlib
 import io
 import time
+import math
+from email.utils import parsedate_to_datetime
 from collections import Counter
 import multi_engine as engine
 
@@ -94,3 +96,68 @@ def summarize(rows):
                 natural_rules_pass=sum(r["rules_pass"] for r in natural),
                 fallback_pass=sum(r["fallback_exact_pass"] is True for r in fallback),
                 fallback_n=len(fallback), status_counts=dict(counts))
+
+# Benchmark-only throttling. Never change the interactive MVP's routing or model.
+def retry_after_seconds(exc, wall_clock=time.time):
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", None) or getattr(exc, "headers", None) or {}
+    value = headers.get("retry-after") or headers.get("Retry-After")
+    if value is None:
+        return None
+    try:
+        seconds = float(value)
+    except (ValueError, TypeError):
+        try:
+            seconds = parsedate_to_datetime(value).timestamp() - wall_clock()
+        except (ValueError, TypeError, OverflowError, AttributeError):
+            return None
+    return max(0.0, seconds) if math.isfinite(seconds) else None
+
+class PacedExtractor:
+    def __init__(self, extractor=engine.live_extract, interval=10, retries=1,
+                 max_wait=30, next_at=0, clock=time.monotonic, sleep=time.sleep):
+        if not 0 <= interval <= 60 or not 0 <= retries <= 2 or not 0 <= max_wait <= 60:
+            raise ValueError("Invalid pacing configuration")
+        self.extractor, self.interval, self.retries = extractor, interval, retries
+        self.max_wait, self.next_at, self.clock, self.sleep = max_wait, next_at, clock, sleep
+        self.attempts = self.rate_limits = 0
+
+    def __call__(self, *args):
+        for attempt in range(self.retries + 1):
+            delay = max(0, self.next_at - self.clock())
+            if delay:
+                self.sleep(delay)
+            self.attempts += 1
+            self.next_at = self.clock() + self.interval
+            try:
+                return self.extractor(*args)
+            except Exception as exc:
+                if getattr(exc, "status_code", getattr(exc, "code", None)) != 429:
+                    raise
+                self.rate_limits += 1
+                hint = retry_after_seconds(exc)
+                backoff = 15 * (2 ** attempt)
+                delay = max(self.interval, backoff, hint or 0)
+                self.next_at = max(self.next_at, self.clock() + delay)
+                # Do not sleep through a long provider cooldown or issue another request.
+                if attempt == self.retries or delay > self.max_wait:
+                    if hint is None:
+                        self.next_at = max(self.next_at, self.clock() + 60)
+                    raise
+
+def run_batch(cases, rows, key, model, live, pacer, limit=5, on_result=None):
+    """Append finalized rows once; pause on exhausted 429; no calls for completed IDs."""
+    if not 1 <= limit <= 50:
+        raise ValueError("Invalid batch size")
+    done = {r["case_id"] for r in rows}
+    for case in [c for c in cases if c["case_id"] not in done][:limit]:
+        a, b = pacer.attempts, pacer.rate_limits
+        result = evaluate_case(case, key, model, live=live, extractor=pacer)
+        result["provider_attempts"] = pacer.attempts - a
+        result["http_429_events"] = pacer.rate_limits - b
+        rows.append(result)
+        if on_result:
+            on_result(result)
+        if result["error_category"] == "HTTP_429":
+            return True
+    return False
